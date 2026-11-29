@@ -1,9 +1,10 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { useTheme } from "next-themes"
+
+import { MountedImage } from "@/components/mounted-image"
 
 interface Props {
   className?: string
@@ -17,25 +18,15 @@ const MyLogo: React.FC<Props> = ({ className = "size-16" }) => {
     setMounted(true)
   }, [])
 
-  if (!mounted) {
-    // fallback (avoid hydration mismatch)
-    return (
-      <div className="flex items-center">
-        <Image
-          src="/gamma-ui-dark.svg"
-          alt="gamma logo"
-          width={500}
-          height={500}
-          className={className}
-        />
-      </div>
-    )
-  }
+  const logoSrc =
+    !mounted || resolvedTheme === "dark"
+      ? "/gamma-ui-dark.svg"
+      : "/gamma-ui-light.svg"
 
   return (
     <Link href="/" className="flex items-center">
-      <Image
-        src={`/gamma-ui-${resolvedTheme}.svg`}
+      <MountedImage
+        src={logoSrc}
         alt="gamma logo"
         width={500}
         height={500}

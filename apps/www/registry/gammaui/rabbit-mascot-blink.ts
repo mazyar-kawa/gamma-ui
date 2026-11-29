@@ -93,7 +93,7 @@ export function startRabbitBlinkLoop(
   root: ParentNode | null,
   getMood: () => RabbitMood
 ) {
-  if (!root) return () => {}
+  if (!root) return () => undefined
 
   let timeoutId = window.setTimeout(function scheduleBlink() {
     const mood = getMood()

@@ -1,40 +1,32 @@
 import Link from "next/link"
-import { IconArrowRight, IconBook2 } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 
-import { SectionHeader } from "./section-header"
-import { WorkflowTaskRunner } from "./workflow-task-runner"
+import { InstallSteps } from "./install-steps"
 
 function Features() {
   return (
-    <section className="border-border/40 mx-auto w-full max-w-7xl border-t px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-      <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
-        <div>
-          <SectionHeader
-            label="02 — Workflow"
-            title="Every step checked off, one task at a time"
-            description="From scaffold to ship — Gamma UI follows the same shadcn workflow you already know. Watch the pipeline advance as each task completes."
-            className="mb-8 max-w-xl"
-          />
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button asChild className="rounded-full">
-              <Link href="/docs/quick-start">
-                Quick start
-                <IconArrowRight className="size-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="rounded-full">
-              <Link href="/docs/introduction">
-                <IconBook2 className="size-4 opacity-70" />
-                Documentation
-              </Link>
-            </Button>
-          </div>
+    <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <div className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl">
+          <h2 className="text-foreground text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl md:leading-[1.08]">
+            Five steps from an empty folder to a working component
+          </h2>
+          <p className="text-muted-foreground mt-4 max-w-xl text-base leading-relaxed text-pretty sm:text-lg">
+            Gamma UI installs through the shadcn CLI you already use. There is
+            nothing extra to configure, and every file lands in your repo.
+          </p>
         </div>
-
-        <WorkflowTaskRunner />
+        <Button
+          asChild
+          variant="outline"
+          className="self-start rounded-full lg:self-auto"
+        >
+          <Link href="/docs/quick-start">Read the quick start</Link>
+        </Button>
       </div>
+
+      <InstallSteps />
     </section>
   )
 }

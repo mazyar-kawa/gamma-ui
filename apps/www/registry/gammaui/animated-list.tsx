@@ -27,6 +27,28 @@ interface AnimatedListItemProps {
   scaleFactor?: number
 }
 
+const DESKTOP_SCALE = { initialScale: 1, columnScale: 0.8 }
+
+function getViewportScale(width: number) {
+  if (width < 480) return { initialScale: 0.5, columnScale: 0.8 }
+  if (width < 768) return { initialScale: 0.45, columnScale: 0.7 }
+  return DESKTOP_SCALE
+}
+
+// read after mount so server and client render the same first frame
+function useViewportScale() {
+  const [scale, setScale] = useState(DESKTOP_SCALE)
+
+  useEffect(() => {
+    const update = () => setScale(getViewportScale(window.innerWidth))
+    update()
+    window.addEventListener("resize", update)
+    return () => window.removeEventListener("resize", update)
+  }, [])
+
+  return scale
+}
+
 function InternalAnimatedListItem({
   children,
   className,
@@ -53,26 +75,7 @@ function InternalAnimatedListItem({
   const isVisible = reverseIndex < visibleItemsCount
   const lastItemOffset = (listLength - 1) * columnGap
   const isLastItem = index === listLength - 1
-  let initialScale = 1
-  let columnScale = 0.8
-
-  if (typeof window !== "undefined") {
-    const w = window.innerWidth
-
-    if (w < 480) {
-      // 📱 Mobile
-      initialScale = 0.5
-      columnScale = 0.8
-    } else if (w < 768) {
-      // 📲 Tablet
-      initialScale = 0.45
-      columnScale = 0.7
-    } else {
-      // 🖥 Desktop (default)
-      initialScale = 1
-      columnScale = 0.8
-    }
-  }
+  const { initialScale, columnScale } = useViewportScale()
   const itemVariants = {
     initial: {
       scale: initialScale + index * scaleFactor,

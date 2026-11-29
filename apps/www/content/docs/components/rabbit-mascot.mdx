@@ -35,7 +35,9 @@ npx shadcn@latest add @gammaui/rabbit-mascot
 
 <ComponentSource name="rabbit-mascot" title="components/rabbit-mascot.tsx" />
 
-<Step>Add `public/rabbit.svg` to your app (the mascot loads this asset at runtime).</Step>
+<Step>
+  Add `public/rabbit.svg` to your app (the mascot loads this asset at runtime).
+</Step>
 
 <Step>Ensure the import paths match your project structure.</Step>
 </Steps>
@@ -57,11 +59,7 @@ export default function Example() {
   const [mood, setMood] = useState<RabbitMood>("neutral")
 
   return (
-    <RabbitMascot
-      mood={mood}
-      size={280}
-      onClick={() => setMood("happy")}
-    />
+    <RabbitMascot mood={mood} size={280} onClick={() => setMood("happy")} />
   )
 }
 ```
@@ -70,25 +68,25 @@ export default function Example() {
 
 ## Moods
 
-| Mood | Description |
-| ---- | ----------- |
-| `neutral` | Default smile with round glasses |
-| `happy` | Arc eyes, open mouth, sparkles |
-| `sad` | Furrowed brows and tears |
-| `love` | Star eyes and heart twinkles |
-| `winky` | One-eye wink |
-| `surprised` | Small O mouth |
-| `thinking` | Half-closed lids |
-| `side-eye` | Side glance |
-| `shy` | Peeking / password face |
+| Mood        | Description                      |
+| ----------- | -------------------------------- |
+| `neutral`   | Default smile with round glasses |
+| `happy`     | Arc eyes, open mouth, sparkles   |
+| `sad`       | Furrowed brows and tears         |
+| `love`      | Star eyes and heart twinkles     |
+| `winky`     | One-eye wink                     |
+| `surprised` | Small O mouth                    |
+| `thinking`  | Half-closed lids                 |
+| `side-eye`  | Side glance                      |
+| `shy`       | Peeking / password face          |
 
 ---
 
 ## Props
 
-| Prop | Type | Default | Description |
-| ---- | ---- | ------- | ----------- |
-| `mood` | `RabbitMood` | `"neutral"` | Current facial expression |
-| `size` | `number` | `280` | Width in pixels |
-| `className` | `string` | — | Extra CSS classes |
-| `onClick` | `() => void` | — | Optional click handler |
+| Prop        | Type         | Default     | Description               |
+| ----------- | ------------ | ----------- | ------------------------- |
+| `mood`      | `RabbitMood` | `"neutral"` | Current facial expression |
+| `size`      | `number`     | `280`       | Width in pixels           |
+| `className` | `string`     | —           | Extra CSS classes         |
+| `onClick`   | `() => void` | —           | Optional click handler    |

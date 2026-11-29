@@ -24,17 +24,6 @@ export interface ShowcaseProject {
   imageAlt: string
 }
 
-export const SHOWCASE_MARQUEE = [
-  "Design",
-  "Development",
-  "Strategy",
-  "Branding",
-  "Product",
-  "Launch",
-  "Motion",
-  "Components",
-] as const
-
 export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
   {
     id: "biroke",

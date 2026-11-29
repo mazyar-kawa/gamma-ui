@@ -6,7 +6,7 @@ import Showcase from "@/components/landing/showcase"
 
 export default function Home() {
   return (
-    <div className="bg-background text-foreground flex flex-col">
+    <div className="bg-background text-foreground flex flex-col overflow-x-clip">
       <Hero />
       <Components />
       <Features />

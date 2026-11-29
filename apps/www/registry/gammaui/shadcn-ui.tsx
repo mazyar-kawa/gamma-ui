@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { AnimationGeneratorType, motion } from "motion/react"
 import { useTheme } from "next-themes"
 
@@ -50,6 +51,14 @@ export default function ShadCnUI({
   triangleText = "AI",
 }: ShadCnUIProps) {
   const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const shapeStroke = !mounted || resolvedTheme === "dark" ? "white" : "black"
+
   return (
     <div className={cn("text-muted relative", className)}>
       {/* SVG */}
@@ -121,7 +130,7 @@ export default function ShadCnUI({
             fill="none"
             opacity="0.5"
             strokeOpacity="0.8"
-            stroke={resolvedTheme === "dark" ? "white" : "black"}
+            stroke={shapeStroke}
           />
           <text
             x="23"
@@ -139,7 +148,7 @@ export default function ShadCnUI({
             strokeDasharray="2 3"
             opacity="0.5"
             strokeOpacity="0.8"
-            stroke={resolvedTheme === "dark" ? "white" : "black"}
+            stroke={shapeStroke}
           />
           <text
             x="21"
@@ -164,7 +173,7 @@ export default function ShadCnUI({
             strokeDasharray="2 3"
             opacity="0.5"
             strokeOpacity="0.8"
-            stroke={resolvedTheme === "dark" ? "white" : "black"}
+            stroke={shapeStroke}
           />
           <text
             x="23"
