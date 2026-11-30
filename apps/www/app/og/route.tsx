@@ -1,4 +1,3 @@
-// import Image from "next/image"
 import { ImageResponse } from "next/og"
 
 import { Icons } from "@/components/icons"
@@ -38,158 +37,409 @@ async function loadAssets(): Promise<
   ]
 }
 
+function resolveTitleSize(title: string, isDocs: boolean) {
+  if (title.length > 40) return tokens.titleSizeLong
+  if (isDocs) return tokens.titleSizeDocs
+  return tokens.titleSizeDefault
+}
+
+function clampDescription(description: string) {
+  if (description.length <= tokens.descriptionMaxChars) return description
+  return `${description.slice(0, tokens.descriptionMaxChars - 1).trimEnd()}…`
+}
+
+function Watermark() {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 40,
+        right: -150,
+        display: "flex",
+        opacity: 0.04,
+      }}
+    >
+      <Icons.logo width={520} height={520} />
+    </div>
+  )
+}
+
+function Frame() {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: tokens.frame,
+        right: tokens.frame,
+        bottom: tokens.frame,
+        left: tokens.frame,
+        display: "flex",
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: tokens.line,
+      }}
+    />
+  )
+}
+
+function CornerMarks() {
+  const offset = tokens.frame - tokens.mark / 2
+  const corners = [
+    { top: offset, left: offset },
+    { top: offset, right: offset },
+    { bottom: offset, left: offset },
+    { bottom: offset, right: offset },
+  ]
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
+        display: "flex",
+      }}
+    >
+      {corners.map((corner) => (
+        <div
+          key={`${corner.top ?? "b"}-${corner.left ?? "r"}`}
+          style={{
+            position: "absolute",
+            width: tokens.mark,
+            height: tokens.mark,
+            display: "flex",
+            ...corner,
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: tokens.mark / 2,
+              width: 1,
+              height: tokens.mark,
+              display: "flex",
+              background: tokens.markColor,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: tokens.mark / 2,
+              left: 0,
+              width: tokens.mark,
+              height: 1,
+              display: "flex",
+              background: tokens.markColor,
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Header({ isDocs }: { isDocs: boolean }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        width: "100%",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+        }}
+      >
+        <Icons.logo width={44} height={44} />
+        <div
+          style={{
+            display: "flex",
+            marginLeft: 14,
+            color: tokens.white,
+            fontFamily: "Geist",
+            fontSize: 26,
+            fontWeight: 600,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Gamma UI
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          color: tokens.muted,
+          fontFamily: "Geist Mono",
+          fontSize: 18,
+        }}
+      >
+        {isDocs ? "/docs" : "gammaui.com"}
+      </div>
+    </div>
+  )
+}
+
+function Footer() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        marginTop: 36,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          width: "100%",
+          height: 1,
+          background: tokens.rule,
+        }}
+      />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+          width: "100%",
+          marginTop: 20,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            color: tokens.muted,
+            fontFamily: "Geist Mono",
+            fontSize: 16,
+          }}
+        >
+          React · Tailwind CSS · Motion
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              width: 8,
+              height: 8,
+              borderRadius: 8,
+              background: tokens.white,
+              marginRight: 10,
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              color: tokens.muted,
+              fontFamily: "Geist Mono",
+              fontSize: 16,
+            }}
+          >
+            Open source
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+interface HeroProps {
+  title: string
+  description: string
+  isDocs: boolean
+}
+
+function Hero({ title, description, isDocs }: HeroProps) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          marginBottom: 22,
+          color: tokens.eyebrow,
+          fontFamily: "Geist Mono",
+          fontSize: 16,
+          letterSpacing: "0.14em",
+        }}
+      >
+        {isDocs ? "DOCUMENTATION" : "COMPONENTS  /  TEMPLATES"}
+      </div>
+      <div
+        style={{
+          display: "flex",
+          maxWidth: 860,
+          fontFamily: "Geist",
+          fontSize: resolveTitleSize(title, isDocs),
+          fontWeight: 600,
+          lineHeight: 1,
+          letterSpacing: "-0.045em",
+          backgroundImage: "linear-gradient(to bottom, #FFFFFF, #A3A3A3)",
+          backgroundClip: "text",
+          color: "transparent",
+        }}
+      >
+        {title}
+      </div>
+      {description ? (
+        <div
+          style={{
+            display: "flex",
+            maxWidth: 760,
+            marginTop: 24,
+            color: tokens.description,
+            fontFamily: "Geist",
+            fontSize: 28,
+            fontWeight: 400,
+            lineHeight: 1.4,
+          }}
+        >
+          {clampDescription(description)}
+        </div>
+      ) : null}
+      <Footer />
+    </div>
+  )
+}
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
-  const title = searchParams.get("title")
-  const description = searchParams.get("description")
+  const titleParam = searchParams.get("title")
+  const descriptionParam = searchParams.get("description")
+  const isDocs = Boolean(titleParam || descriptionParam)
+  const title = titleParam || tokens.defaultTitle
+  const description = isDocs
+    ? (descriptionParam ?? "")
+    : tokens.defaultDescription
 
-  const [fonts] = await Promise.all([loadAssets()])
+  const fonts = await loadAssets()
 
   return new ImageResponse(
     <div
-      tw="flex h-full w-full relative"
       style={{
-        fontFamily: "Geist Sans",
-        background:
-          "linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d2d2d 100%)",
+        display: "flex",
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        background: tokens.canvas,
+        fontFamily: "Geist",
+        color: tokens.white,
       }}
     >
-      {/* Gradient orbs — white/grey tones */}
       <div
-        tw="absolute w-[500px] h-[500px] rounded-full opacity-20"
         style={{
-          background: "radial-gradient(circle, #ffffff 0%, transparent 70%)",
-          top: "-150px",
-          left: "-150px",
-          filter: "blur(80px)",
-        }}
-      />
-      <div
-        tw="absolute w-[600px] h-[600px] rounded-full opacity-10"
-        style={{
-          background: "radial-gradient(circle, #d4d4d4 0%, transparent 70%)",
-          bottom: "-200px",
-          right: "-200px",
-          filter: "blur(100px)",
-        }}
-      />
-
-      {/* Subtle grid overlay */}
-      <div
-        tw="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, white 1px, transparent 1px),
-            linear-gradient(to bottom, white 1px, transparent 1px)
-          `,
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      {/* Thin white top-edge highlight */}
-      <div
-        tw="absolute top-0 left-0 right-0 h-[1px]"
-        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: 920,
+          height: 680,
+          display: "flex",
           background:
-            "linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent)",
+            "radial-gradient(circle at 0% 0%, rgba(255,255,255,0.06) 0%, transparent 55%)",
         }}
       />
-
-      {/* Content container */}
-      <div tw="flex flex-col relative z-10 justify-between p-16 w-full h-full">
-        {/* Top branding */}
-        <div tw="flex flex-row items-center">
-          <Icons.logo width={80} height={80} />
-          <div
-            tw="text-white flex text-[28px] font-semibold"
-            style={{ color: "#ffffff" }}
-          >
-            Gamma UI
-          </div>
-        </div>
-
-        {/* Main content */}
-        {title || description ? (
-          <div tw="flex flex-col w-full max-w-[900px]">
-            <div
-              tw="tracking-tight flex flex-col font-semibold mb-6"
-              style={{
-                fontSize: "72px",
-                lineHeight: "1.1",
-                color: "#ffffff",
-                textShadow: "0 4px 30px rgba(255, 255, 255, 0.15)",
-              }}
-            >
-              {title}
-            </div>
-            {description && (
-              <div
-                tw="text-[36px] font-normal mb-8"
-                style={{
-                  color: "rgba(255, 255, 255, 0.65)",
-                  lineHeight: "1.4",
-                }}
-              >
-                {description}
-              </div>
-            )}
-          </div>
-        ) : (
-          <div tw="flex flex-col w-full">
-            <div
-              tw="flex font-semibold mb-6"
-              style={{
-                fontSize: "80px",
-                lineHeight: "1.1",
-                color: "#ffffff",
-                textShadow: "0 4px 30px rgba(255, 255, 255, 0.15)",
-              }}
-            >
-              Modern Next.js Templates
-            </div>
-            <div
-              tw="text-[32px] flex font-normal"
-              style={{
-                color: "rgba(255, 255, 255, 0.55)",
-                lineHeight: "1.5",
-              }}
-            >
-              Built with React, TypeScript, shadcn/ui, Tailwind CSS, and Motion
-            </div>
-          </div>
-        )}
-
-        {/* Bottom tech stack badges */}
-        <div tw="flex flex-row items-center flex-wrap">
-          {["Next.js", "React", "TypeScript", "Tailwind CSS"].map((tech) => (
-            <div
-              key={tech}
-              tw="flex px-5 py-3 rounded-full text-[18px] font-medium mx-1"
-              style={{
-                color: "rgba(255, 255, 255, 0.85)",
-                background: "rgba(255, 255, 255, 0.07)",
-                border: "1px solid rgba(255, 255, 255, 0.15)",
-              }}
-            >
-              {tech}
-            </div>
-          ))}
-        </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left: 0,
+          display: "flex",
+          opacity: 0.035,
+          backgroundImage:
+            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+          backgroundSize: "80px 80px",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left: 0,
+          display: "flex",
+          background:
+            "linear-gradient(to bottom right, transparent 30%, #0A0A0A 85%)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left: 0,
+          display: "flex",
+          background:
+            "radial-gradient(circle at 50% 40%, transparent 42%, rgba(0,0,0,0.45) 100%)",
+        }}
+      />
+      <Watermark />
+      <Frame />
+      <CornerMarks />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          width: "100%",
+          height: "100%",
+          padding: "88px 96px 72px",
+        }}
+      >
+        <Header isDocs={isDocs} />
+        <Hero title={title} description={description} isDocs={isDocs} />
       </div>
-
-      {/* Decorative corner accent */}
-      <div
-        tw="absolute bottom-0 right-0 w-64 h-64 opacity-10"
-        style={{
-          background:
-            "linear-gradient(135deg, transparent 50%, white 50%, white 52%, transparent 52%)",
-        }}
-      />
     </div>,
     {
-      width: 1200,
-      height: 628,
+      width: tokens.width,
+      height: tokens.height,
       fonts,
     }
   )
+}
+
+const tokens = {
+  width: 1200,
+  height: 630,
+  frame: 48,
+  mark: 16,
+  canvas: "#0A0A0A",
+  white: "#FFFFFF",
+  line: "rgba(255,255,255,0.08)",
+  rule: "rgba(255,255,255,0.12)",
+  markColor: "rgba(255,255,255,0.55)",
+  muted: "rgba(255,255,255,0.45)",
+  eyebrow: "rgba(255,255,255,0.4)",
+  description: "rgba(255,255,255,0.55)",
+  titleSizeDefault: 84,
+  titleSizeDocs: 68,
+  titleSizeLong: 60,
+  descriptionMaxChars: 100,
+  defaultTitle: "Beautiful components, ready to ship.",
+  defaultDescription:
+    "Copy-paste React + Tailwind CSS components and templates for modern landing pages.",
 }
