@@ -10,16 +10,7 @@ import { InstallCommandField } from "./install-command-field"
 export function CtaSection() {
   return (
     <section className="mx-auto w-full max-w-7xl px-4 pt-8 pb-24 sm:px-6 lg:px-8 lg:pb-32">
-      <div className="bg-card relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-6 overflow-hidden rounded-[28px] border border-transparent px-6 pt-14 pb-6 shadow-[0_0_0_1px_var(--border)] sm:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-10 lg:py-16 lg:pr-10 lg:pl-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgba(255,255,255,0.05)]">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_100%,black,transparent_75%)] bg-[size:56px_56px] bg-[position:-1px_-1px] lg:[mask-image:radial-gradient(ellipse_45%_90%_at_80%_60%,black,transparent_75%)]"
-        />
-        <div
-          aria-hidden
-          className="absolute bottom-[-30%] left-1/2 -z-10 aspect-square w-[min(44rem,130%)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(26,56,230,0.22),transparent)] lg:top-1/2 lg:bottom-auto lg:left-[80%] lg:-translate-y-1/2 dark:bg-[radial-gradient(closest-side,rgba(26,56,230,0.45),transparent)]"
-        />
-
+      <div className="bg-card relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-6 overflow-hidden rounded-[28px] px-6 pt-14 pb-6 shadow-[0_0_0_1px_var(--border)] sm:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-10 lg:py-16 lg:pr-10 lg:pl-16">
         <div>
           <h2 className="text-foreground text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl md:leading-[1.08]">
             Start with one component
