@@ -45,7 +45,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: "mazyar",
     name: "Mazyar",
     type: "personal",
-    href: "https://mazyar.com",
+    href: "https://mazyar.dev",
     image: "/showcase/mazyar.png",
     imageAlt: "Mazyar's personal website",
   },
