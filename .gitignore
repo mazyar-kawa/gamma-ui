@@ -42,3 +42,6 @@ next-env.d.ts
 apps/www/.next/
 # Turborepo cache
 .turbo/
+
+# 21st-publish
+apps/www/.21st-publish/

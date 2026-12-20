@@ -453,6 +453,21 @@
   }
 }
 
+@keyframes install-step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-step-progress {
+    animation: none;
+  }
+}
+
 @keyframes landing-marquee {
   from {
     transform: translateX(0);

@@ -10,6 +10,7 @@ export default [
       "build/**",
       "next-env.d.ts",
       ".source/**",
+      ".21st-publish/**",
       "apps/www/registry/gammaui/**",
     ],
   },
